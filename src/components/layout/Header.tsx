@@ -41,10 +41,18 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    const html = document.documentElement;
+    const prev = [html.style.overflow, document.body.style.overflow];
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev[0];
+      document.body.style.overflow = prev[1];
+    };
   }, [mobileOpen]);
 
-  const solid = scrolled || openMenu !== null;
+  const solid = scrolled || openMenu !== null || mobileOpen;
 
   const enter = (i: number) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -55,6 +63,7 @@ export function Header() {
   };
 
   return (
+    <>
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
@@ -114,32 +123,34 @@ export function Header() {
           className={cn("grid h-10 w-10 place-items-center rounded-md lg:hidden", "text-white")}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMobileOpen((v) => !v)}
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
+    </header>
       {mobileOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-white animate-menu lg:hidden">
-          <nav aria-label="Mobile" className="container py-4">
-            <ul className="divide-y divide-line">
+        <div className="fixed inset-x-0 bottom-0 top-[72px] z-[45] overflow-y-auto overscroll-contain bg-midnight text-white animate-menu lg:hidden">
+          <nav id="mobile-menu" aria-label="Mobile" className="container py-4">
+            <ul className="divide-y divide-white/10">
               {mainNav.map((g, i) => (
                 <li key={g.label}>
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between py-4 font-display text-lg font-bold text-ink"
+                    className="flex w-full items-center justify-between py-4 font-display text-lg font-bold text-white"
                     aria-expanded={mobileSection === i}
                     onClick={() => setMobileSection(mobileSection === i ? null : i)}
                   >
                     {g.label}
-                    <ChevronDown className={cn("h-5 w-5 transition-transform", mobileSection === i && "rotate-180")} />
+                    <ChevronDown className={cn("h-5 w-5 text-white/60 transition-transform", mobileSection === i && "rotate-180 text-emerald")} aria-hidden />
                   </button>
                   {mobileSection === i && (
                     <ul className="pb-4">
                       {g.columns.flatMap((c) => c.links).map((l) => (
                         <li key={l.href + l.label}>
-                          <Link href={l.href} className="block rounded-md px-3 py-2.5 text-muted hover:bg-surface hover:text-ink" onClick={() => setMobileOpen(false)}>
+                          <Link href={l.href} className="block rounded-md px-3 py-3 text-white/75 hover:bg-white/5 hover:text-white" onClick={() => setMobileOpen(false)}>
                             {l.label}
                           </Link>
                         </li>
@@ -149,18 +160,18 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 grid gap-3 pb-10">
+            <div className="mt-6 grid gap-3 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
               <Link href="/register" className={buttonClass("primary", "lg")} onClick={() => setMobileOpen(false)}>
                 Open an Account
               </Link>
-              <Link href="/login" className={buttonClass("secondary", "lg")} onClick={() => setMobileOpen(false)}>
+              <Link href="/login" className={buttonClass("outline-light", "lg")} onClick={() => setMobileOpen(false)}>
                 Login
               </Link>
             </div>
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
 
