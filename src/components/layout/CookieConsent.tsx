@@ -96,7 +96,7 @@ export function CookieConsent() {
 
 export function CookieSettingsLink() {
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event(EVENT))} className="text-left underline hover:text-white">
+    <button type="button" onClick={() => window.dispatchEvent(new Event(EVENT))} className="py-2 text-left underline hover:text-white">
       Cookie settings
     </button>
   );

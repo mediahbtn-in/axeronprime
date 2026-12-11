@@ -98,8 +98,8 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
             <thead className="bg-surface/60">
               <tr>
                 <th scope="col">Instrument</th>
-                <th scope="col" className="text-right">Bid</th>
-                <th scope="col" className="text-right">Ask</th>
+                <th scope="col" className="text-right"><span className="sm:hidden">Price</span><span className="hidden sm:inline">Bid</span></th>
+                <th scope="col" className="hidden text-right sm:table-cell">Ask</th>
                 <th scope="col" className="hidden text-right sm:table-cell">Spread</th>
                 <th scope="col" className="text-right"><span className="sm:hidden">Chg.</span><span className="hidden sm:inline">Daily change</span></th>
                 {showSpecs && (
@@ -128,19 +128,22 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                         <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-full sm:grid bg-surface text-[10px] font-bold text-navy ring-1 ring-line">{inst.base.slice(0, 3)}</span>
                         <span>
                           <span className="block font-semibold text-ink group-hover:text-emerald-700">{inst.symbol}</span>
-                          <span className="block max-w-[110px] truncate text-xs text-muted sm:max-w-none">{inst.name}</span>
+                          <span className="block max-w-[140px] truncate text-xs text-muted sm:max-w-none">{inst.name}</span>
                         </span>
                       </Link>
                     </th>
                     {qt?.bid != null ? (
                       <>
                         <td key={`b${qt.bid}`} className={cn("num text-right font-semibold text-ink", flash)}>{formatPrice(qt.bid, inst.digits)}</td>
-                        <td key={`a${qt.ask}`} className={cn("num text-right font-semibold text-ink", flash)}>{formatPrice(qt.ask, inst.digits)}</td>
+                        <td key={`a${qt.ask}`} className={cn("num hidden text-right font-semibold text-ink sm:table-cell", flash)}>{formatPrice(qt.ask, inst.digits)}</td>
                       </>
                     ) : (
-                      <td colSpan={2} key={`l${qt?.last}`} className={cn("num text-right font-semibold text-ink", flash)}>
-                        {qt?.last != null ? <>{formatPrice(qt.last, inst.digits)} <span className="text-xs font-normal text-muted">last</span></> : <span className="text-muted">Unavailable</span>}
-                      </td>
+                      <>
+                        <td key={`l${qt?.last}`} className={cn("num text-right font-semibold text-ink", flash)}>
+                          {qt?.last != null ? <>{formatPrice(qt.last, inst.digits)} <span className="text-xs font-normal text-muted">last</span></> : <span className="text-muted">Unavailable</span>}
+                        </td>
+                        <td className="hidden text-right text-muted sm:table-cell">—</td>
+                      </>
                     )}
                     <td className="num hidden text-right text-muted sm:table-cell">
                       {sp.value.toFixed(1)}
@@ -149,7 +152,7 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                     <td className="text-right">
                       {qt?.changePct != null ? (
                         <span className={cn("num inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold", up ? "bg-emerald-soft text-emerald-700" : "bg-red-50 text-loss")}>
-                          {up ? <ArrowUpRight className="h-3.5 w-3.5" aria-hidden /> : <ArrowDownRight className="h-3.5 w-3.5" aria-hidden />}
+                          {up ? <ArrowUpRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden /> : <ArrowDownRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden />}
                           {formatPct(qt.changePct)}
                         </span>
                       ) : (

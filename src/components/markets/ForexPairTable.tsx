@@ -24,9 +24,9 @@ export function ForexPairTable({ initial }: { initial: MarketSnapshot }) {
     return instruments.filter((i) => i.category === "forex" && (t ? i.symbol.toLowerCase().includes(t) || i.name.toLowerCase().includes(t) : i.forexGroup === g));
   }, [g, q]);
   return (
-    <div>
+    <div className="min-w-0">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="tablist" aria-label="Currency pair groups" className="inline-flex rounded-full bg-surface p-1 ring-1 ring-line">
+        <div role="tablist" aria-label="Currency pair groups" className="inline-flex self-start rounded-full bg-surface p-1 ring-1 ring-line">
           {groups.map((x) => (
             <button key={x.id} role="tab" type="button" aria-selected={g === x.id && !q} onClick={() => { setG(x.id); setQ(""); }} className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", g === x.id && !q ? "bg-white text-ink shadow-card" : "text-muted hover:text-ink")}>
               {x.label}
@@ -45,12 +45,12 @@ export function ForexPairTable({ initial }: { initial: MarketSnapshot }) {
             <thead className="bg-surface/60">
               <tr>
                 <th scope="col">Pair</th>
-                <th scope="col" className="text-right">Bid</th>
-                <th scope="col" className="text-right">Ask</th>
-                <th scope="col" className="text-right">Typical spread*</th>
-                <th scope="col" className="text-right">Daily change</th>
-                <th scope="col" className="text-right">Pip value (1 lot)</th>
-                <th scope="col" className="text-right"><span className="sr-only">Action</span></th>
+                <th scope="col" className="text-right"><span className="sm:hidden">Price</span><span className="hidden sm:inline">Bid</span></th>
+                <th scope="col" className="hidden text-right sm:table-cell">Ask</th>
+                <th scope="col" className="hidden text-right sm:table-cell">Typical spread*</th>
+                <th scope="col" className="text-right"><span className="sm:hidden">Chg.</span><span className="hidden sm:inline">Daily change</span></th>
+                <th scope="col" className="hidden text-right md:table-cell">Pip value (1 lot)</th>
+                <th scope="col" className="hidden text-right sm:table-cell"><span className="sr-only">Action</span></th>
               </tr>
             </thead>
             <tbody>
@@ -59,16 +59,16 @@ export function ForexPairTable({ initial }: { initial: MarketSnapshot }) {
                 const up = (qt?.changePct ?? 0) >= 0;
                 return (
                   <tr key={i.slug}>
-                    <th scope="row" className="px-4 py-4 text-left">
+                    <th scope="row" className="py-3 pl-3 pr-2 text-left sm:px-4 sm:py-4">
                       <Link href={`/markets/${i.slug}`} className="font-semibold text-ink hover:text-emerald-700">{i.symbol}</Link>
-                      <span className="block text-xs font-normal text-muted">{i.name}</span>
+                      <span className="block max-w-[140px] truncate text-xs font-normal text-muted sm:max-w-none">{i.name}</span>
                     </th>
                     <td className="num text-right font-semibold">{formatPrice(qt?.bid ?? qt?.last, i.digits)}</td>
-                    <td className="num text-right font-semibold">{qt?.ask != null ? formatPrice(qt.ask, i.digits) : "—"}</td>
-                    <td className="num text-right text-muted">{i.typicalSpread} pips</td>
+                    <td className="num hidden text-right font-semibold sm:table-cell">{qt?.ask != null ? formatPrice(qt.ask, i.digits) : "—"}</td>
+                    <td className="num hidden text-right text-muted sm:table-cell">{i.typicalSpread} pips</td>
                     <td className={cn("num text-right font-semibold", up ? "text-emerald-700" : "text-loss")}>{formatPct(qt?.changePct)}</td>
-                    <td className="num text-right text-muted">{(i.pipSize * i.contractSize).toLocaleString("en-US")} {i.quote}</td>
-                    <td className="text-right"><Link href={`/register?type=demo&instrument=${i.slug}`} className="rounded-lg bg-emerald px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-600">Trade</Link></td>
+                    <td className="num hidden text-right text-muted md:table-cell">{(i.pipSize * i.contractSize).toLocaleString("en-US")} {i.quote}</td>
+                    <td className="hidden text-right sm:table-cell"><Link href={`/register?type=demo&instrument=${i.slug}`} className="rounded-lg bg-emerald px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-600">Trade</Link></td>
                   </tr>
                 );
               })}
