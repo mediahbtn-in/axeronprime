@@ -102,14 +102,14 @@ export default async function ForexPage() {
       <Section tone="dark" id="hours">
         <SectionHeading tone="dark" eyebrow="Trading hours" title="Open 24 hours, five days a week" intro="The Forex market moves through four major sessions. Liquidity is usually highest when London and New York overlap (approx. 12:00–16:00 UTC)." />
         <div className="rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10">
-          <div className="num mb-3 grid grid-cols-[100px_1fr] text-[11px] text-white/45">
+          <div className="num mb-3 grid grid-cols-[84px_1fr] text-[11px] text-white/45 sm:grid-cols-[100px_1fr]">
             <span />
-            <span className="flex justify-between">{[0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => <span key={h}>{String(h).padStart(2, "0")}:00</span>)}</span>
+            <span className="flex justify-between">{[0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => <span key={h} className={h % 6 ? "hidden sm:inline" : undefined}>{String(h).padStart(2, "0")}<span className="hidden sm:inline">:00</span></span>)}</span>
           </div>
           {sessions.map((s) => {
             const segs = s.start < s.end ? [[s.start, s.end]] : [[s.start, 24], [0, s.end]];
             return (
-              <div key={s.name} className="grid grid-cols-[100px_1fr] items-center py-2">
+              <div key={s.name} className="grid grid-cols-[84px_1fr] items-center py-2 sm:grid-cols-[100px_1fr]">
                 <span className="text-sm font-semibold">{s.name}</span>
                 <span className="relative h-7 rounded-md bg-white/5">
                   {segs.map(([a, b]) => (

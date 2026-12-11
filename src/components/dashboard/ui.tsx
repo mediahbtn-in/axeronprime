@@ -3,14 +3,14 @@ import { cn } from "@/lib/utils";
 
 export function Panel({ title, action, children, className }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-2xl bg-white ring-1 ring-line shadow-card", className)}>
+    <section className={cn("min-w-0 rounded-2xl bg-white ring-1 ring-line shadow-card", className)}>
       {title && (
-        <header className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-4 py-4 sm:px-6">
           <h2 className="font-display font-bold text-ink">{title}</h2>
           {action}
         </header>
       )}
-      <div className="p-6">{children}</div>
+      <div className="p-4 sm:p-6">{children}</div>
     </section>
   );
 }

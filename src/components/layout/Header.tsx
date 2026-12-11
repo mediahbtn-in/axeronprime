@@ -132,7 +132,7 @@ export function Header() {
 
     </header>
       {mobileOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[72px] z-[45] overflow-y-auto overscroll-contain bg-midnight text-white animate-menu lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[72px] z-[70] overflow-y-auto overscroll-contain bg-midnight text-white animate-menu lg:hidden">
           <nav id="mobile-menu" aria-label="Mobile" className="container py-4">
             <ul className="divide-y divide-white/10">
               {mainNav.map((g, i) => (

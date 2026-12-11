@@ -19,7 +19,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children, aside }: { e
                   <li key={c.path} className="flex items-center gap-1.5">
                     {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden />}
                     {i < trail.length - 1 ? (
-                      <Link href={c.path} className="hover:text-white">{c.name}</Link>
+                      <Link href={c.path} className="inline-block py-1.5 hover:text-white">{c.name}</Link>
                     ) : (
                       <span aria-current="page" className="text-white/85">{c.name}</span>
                     )}

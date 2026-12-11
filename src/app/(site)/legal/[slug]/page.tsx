@@ -31,7 +31,7 @@ export default async function LegalDocPage({ params }: { params: Promise<{ slug:
             </ul>
             <p className="mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-muted">On this page</p>
             <ul className="mt-2 grid gap-1 px-3 text-sm">
-              {d.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} className="text-muted hover:text-emerald-700">{s.heading}</a></li>)}
+              {d.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} className="inline-block py-1 text-muted hover:text-emerald-700">{s.heading}</a></li>)}
             </ul>
           </nav>
           <article className="max-w-3xl">

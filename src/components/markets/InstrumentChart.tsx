@@ -47,7 +47,7 @@ export function InstrumentChart({ slug, anchor, digits, label }: { slug: string;
         <span className="text-xs font-semibold uppercase tracking-wider text-amber-300/90">{label}</span>
         <div className="flex gap-1" role="group" aria-label="Timeframe">
           {(Object.keys(TF) as (keyof typeof TF)[]).map((k) => (
-            <button key={k} type="button" aria-pressed={tf === k} onClick={() => setTf(k)} className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${tf === k ? "bg-white/15 text-white" : "text-white/50 hover:text-white"}`}>
+            <button key={k} type="button" aria-pressed={tf === k} onClick={() => setTf(k)} className={`min-h-8 min-w-9 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${tf === k ? "bg-white/15 text-white" : "text-white/50 hover:text-white"}`}>
               {k}
             </button>
           ))}

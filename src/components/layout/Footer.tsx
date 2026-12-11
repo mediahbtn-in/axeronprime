@@ -36,10 +36,10 @@ export function Footer() {
             {footerNav.map((col) => (
               <div key={col.title}>
                 <h2 className="mb-4 text-sm font-bold text-white">{col.title}</h2>
-                <ul className="grid gap-2.5">
+                <ul className="grid gap-0.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="text-sm text-white/60 transition-colors hover:text-emerald">{l.label}</Link>
+                      <Link href={l.href} className="inline-block py-1.5 text-sm text-white/60 transition-colors hover:text-emerald">{l.label}</Link>
                     </li>
                   ))}
                 </ul>

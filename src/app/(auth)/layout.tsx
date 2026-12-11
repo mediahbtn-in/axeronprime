@@ -20,7 +20,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <main id="main" className="flex flex-col px-5 py-8 sm:px-10">
         <div className="-mx-5 -mt-8 flex items-center justify-between bg-midnight px-5 py-4 sm:-mx-10 sm:px-10 lg:hidden">
           <Link href="/" aria-label="AXERON PRIME home"><Logo /></Link>
-          <Link href="/" className="text-sm font-semibold text-white/70 hover:text-white">← Website</Link>
+          <Link href="/" className="py-2 text-sm font-semibold text-white/70 hover:text-white">← Website</Link>
         </div>
         <div className="hidden justify-end lg:flex">
           <Link href="/" className="text-sm font-semibold text-muted hover:text-ink">← Back to website</Link>

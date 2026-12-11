@@ -27,14 +27,14 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <h1 className="font-display text-2xl font-extrabold text-ink md:text-3xl">{welcome ? "Welcome to AXERON PRIME" : "Overview"}, {user.name.split(" ")[0]}</h1>
           <p className="mt-1 text-muted">{user.accountIntent === "live" ? "Complete verification to activate your live account." : "Your demo account is ready. Practise with virtual funds."}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <ButtonLink href="/dashboard/platforms" variant="secondary">Launch platform</ButtonLink>
           {live.status !== "active" && <ButtonLink href="/dashboard/verification">Complete verification</ButtonLink>}
         </div>
       </div>
 
       {/* Demo widgets — clearly virtual */}
-      <Panel title={<span className="flex items-center gap-2">Demo account {demo.id} <DemoTag /></span>} action={<span className="text-xs text-muted">Simulated — not real money</span>}>
+      <Panel title={<span className="flex flex-wrap items-center gap-2">Demo account {demo.id} <DemoTag /></span>} action={<span className="text-xs text-muted">Simulated — not real money</span>}>
         <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
           {[["Balance", demo.balance], ["Equity", demo.equity], ["Available margin", demo.freeMargin], ["Used margin", demo.usedMargin]].map(([k, v]) => (
             <div key={k as string}>
@@ -50,7 +50,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
 
       <div className="grid gap-6 xl:grid-cols-3">
         {/* Live account status — never simulated */}
-        <Panel title={<span className="flex items-center gap-2">Live account <LiveTag /></span>}>
+        <Panel title={<span className="flex flex-wrap items-center gap-2">Live account <LiveTag /></span>}>
           <p className="text-sm text-muted">Status</p>
           <p className="mt-1 font-display text-xl font-bold text-ink">{live.status === "pending_verification" ? "Pending verification" : live.status === "active" ? "Active" : "Not opened"}</p>
           <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">

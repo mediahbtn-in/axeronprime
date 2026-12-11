@@ -117,7 +117,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     <>
       <PageHero eyebrow="Trading tools" title={s.h1} intro={s.intro} crumbs={[{ name: "Tools", path: "/tools" }, { name: s.h1, path: `/tools/${slug}` }]} />
       <Section className="!pt-14">
-        <div className="grid gap-10 xl:grid-cols-[1fr_260px]">
+        <div className="grid gap-10 xl:grid-cols-[1fr_260px] [&>*]:min-w-0">
           <div>
             {body}
             {s.explainer.length > 0 && (

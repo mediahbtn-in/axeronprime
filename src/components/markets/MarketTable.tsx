@@ -100,8 +100,8 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                 <th scope="col">Instrument</th>
                 <th scope="col" className="text-right">Bid</th>
                 <th scope="col" className="text-right">Ask</th>
-                <th scope="col" className="text-right">Spread</th>
-                <th scope="col" className="text-right">Daily change</th>
+                <th scope="col" className="hidden text-right sm:table-cell">Spread</th>
+                <th scope="col" className="text-right"><span className="sm:hidden">Chg.</span><span className="hidden sm:inline">Daily change</span></th>
                 {showSpecs && (
                   <>
                     <th scope="col" className="text-right">Min. trade</th>
@@ -109,7 +109,7 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                     <th scope="col" className="hidden xl:table-cell">Trading hours (UTC)</th>
                   </>
                 )}
-                <th scope="col" className="text-right">Action</th>
+                <th scope="col" className="hidden text-right sm:table-cell">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -123,12 +123,12 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                 const up = (qt?.changePct ?? 0) >= 0;
                 return (
                   <tr key={inst.slug}>
-                    <th scope="row" className="whitespace-nowrap px-4 py-4 text-left font-normal">
+                    <th scope="row" className="whitespace-nowrap py-3 pl-4 pr-2 text-left font-normal sm:px-4 sm:py-4">
                       <Link href={`/markets/${inst.slug}`} className="group flex items-center gap-3">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-[10px] font-bold text-navy ring-1 ring-line">{inst.base.slice(0, 3)}</span>
+                        <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-full sm:grid bg-surface text-[10px] font-bold text-navy ring-1 ring-line">{inst.base.slice(0, 3)}</span>
                         <span>
                           <span className="block font-semibold text-ink group-hover:text-emerald-700">{inst.symbol}</span>
-                          <span className="block text-xs text-muted">{inst.name}</span>
+                          <span className="block max-w-[110px] truncate text-xs text-muted sm:max-w-none">{inst.name}</span>
                         </span>
                       </Link>
                     </th>
@@ -142,7 +142,7 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                         {qt?.last != null ? <>{formatPrice(qt.last, inst.digits)} <span className="text-xs font-normal text-muted">last</span></> : <span className="text-muted">Unavailable</span>}
                       </td>
                     )}
-                    <td className="num text-right text-muted">
+                    <td className="num hidden text-right text-muted sm:table-cell">
                       {sp.value.toFixed(1)}
                       {sp.typical && <span className="ml-1 text-[11px]">typ.</span>}
                     </td>
@@ -163,7 +163,7 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                         <td className="hidden max-w-[220px] truncate text-muted xl:table-cell" title={inst.hours}>{inst.hours}</td>
                       </>
                     )}
-                    <td className="text-right">
+                    <td className="hidden text-right sm:table-cell">
                       <span className="inline-flex gap-2">
                         <Link href={`/markets/${inst.slug}`} className="hidden rounded-lg px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-line transition hover:ring-navy/40 sm:inline-block">
                           Details

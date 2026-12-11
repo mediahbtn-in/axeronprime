@@ -29,8 +29,8 @@
     mask-image: radial-gradient(80% 80% at 60% 30%, black, transparent);
   }
   .data-table { @apply w-full text-left text-sm; }
-  .data-table thead th { @apply whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted; }
-  .data-table td { @apply whitespace-nowrap px-4 py-4; }
+  .data-table thead th { @apply whitespace-nowrap px-3 py-3 sm:px-4 text-xs font-semibold uppercase tracking-wider text-muted; }
+  .data-table td { @apply whitespace-nowrap px-3 py-3 sm:px-4 sm:py-4; }
   .data-table tbody tr { @apply border-t border-line transition-colors hover:bg-surface/70; }
 }
 

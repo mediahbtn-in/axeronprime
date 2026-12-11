@@ -11,7 +11,7 @@ export default async function Profile() {
         <Panel title="Personal details">
           <dl className="grid gap-4 text-sm">
             {[["Full name", user.name], ["Email", user.email], ["Email verified", user.emailVerified ? "Yes" : "No"], ["Phone", user.phone ?? "—"], ["Country of residence", user.country ?? "—"], ["Member since", new Date(user.createdAt).toLocaleDateString("en-GB", { dateStyle: "long" })]].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[160px_1fr] gap-2"><dt className="text-muted">{k}</dt><dd className="font-semibold text-ink">{v}</dd></div>
+              <div key={k} className="grid gap-0.5 sm:grid-cols-[160px_1fr] sm:gap-2"><dt className="text-muted">{k}</dt><dd className="break-words font-semibold text-ink [overflow-wrap:anywhere]">{v}</dd></div>
             ))}
           </dl>
           <p className="mt-5 text-xs text-muted">To change verified personal details, please contact support — we may need supporting documents.</p>
