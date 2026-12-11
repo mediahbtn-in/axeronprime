@@ -58,12 +58,12 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        solid ? "bg-white/95 shadow-[0_1px_0_#E4E8EE,0_10px_30px_-20px_rgba(16,28,44,.35)] backdrop-blur-md" : "bg-transparent",
+        solid ? "bg-midnight/95 shadow-[0_1px_0_rgba(255,255,255,.06),0_10px_30px_-20px_rgba(0,0,0,.6)] backdrop-blur-md" : "bg-transparent",
       )}
     >
       <div className="container flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="AXERON PRIME — home" className="shrink-0">
-          <Logo variant={solid ? "light" : "dark"} />
+          <Logo />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block" onMouseLeave={leave}>
@@ -78,8 +78,8 @@ export function Header() {
                   onFocus={() => enter(i)}
                   className={cn(
                     "flex items-center gap-1 rounded-md px-3 py-2 text-[0.92rem] font-semibold transition-colors",
-                    solid ? "text-ink hover:text-emerald-700" : "text-white/85 hover:text-white",
-                    openMenu === i && "text-emerald-700",
+                    "text-white/85 hover:text-white",
+                    openMenu === i && "text-emerald",
                   )}
                 >
                   {g.label}
@@ -101,7 +101,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/login" className={cn(buttonClass("ghost", "sm"), !solid && "text-white hover:bg-white/10")}>
+          <Link href="/login" className={cn(buttonClass("ghost", "sm"), "text-white hover:bg-white/10")}>
             Login
           </Link>
           <Link href="/register" className={buttonClass("primary", "sm")}>
@@ -111,7 +111,7 @@ export function Header() {
 
         <button
           type="button"
-          className={cn("grid h-10 w-10 place-items-center rounded-md lg:hidden", solid ? "text-navy" : "text-white")}
+          className={cn("grid h-10 w-10 place-items-center rounded-md lg:hidden", "text-white")}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}

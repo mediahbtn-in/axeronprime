@@ -40,12 +40,12 @@ export function Sidebar() {
   return (
     <>
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-midnight p-5 lg:flex">
-        <Link href="/" className="mb-10 px-2" aria-label="AXERON PRIME website"><Logo variant="dark" /></Link>
+        <Link href="/" className="mb-10 px-2" aria-label="AXERON PRIME website"><Logo /></Link>
         {nav}
         <p className="mt-auto px-3 text-[11px] leading-relaxed text-white/35">Leveraged trading involves significant risk of loss.</p>
       </aside>
       <div className="flex items-center justify-between bg-midnight px-4 py-3 lg:hidden">
-        <Link href="/dashboard" aria-label="Dashboard"><Logo variant="dark" /></Link>
+        <Link href="/dashboard" aria-label="Dashboard"><Logo /></Link>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Toggle navigation" className="grid h-10 w-10 place-items-center text-white">{open ? <X /> : <Menu />}</button>
       </div>
       {open && <div className="bg-midnight px-4 pb-4 lg:hidden">{nav}</div>}

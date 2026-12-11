@@ -18,7 +18,7 @@ export function Footer() {
       <div className="container py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
           <div>
-            <Logo variant="dark" />
+            <Logo />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/60">
               {company.tagline} Navigate global markets with precision technology and transparent trading conditions.
             </p>

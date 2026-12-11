@@ -47,7 +47,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const related = articles.filter((x) => x.category === a.category && x.slug !== a.slug).slice(0, 3);
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt, datePublished: a.date, dateModified: a.date, author: { "@type": "Organization", name: company.brand }, publisher: { "@type": "Organization", name: company.brand, logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/axeron-prime-mark.svg` } }, mainEntityOfPage: `${SITE_URL}/education/${a.slug}` }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt, datePublished: a.date, dateModified: a.date, author: { "@type": "Organization", name: company.brand }, publisher: { "@type": "Organization", name: company.brand, logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/axeron-prime-mark.png` } }, mainEntityOfPage: `${SITE_URL}/education/${a.slug}` }} />
       <PageHero eyebrow={categoryLabel(a.category)} title={a.title} intro={a.excerpt} crumbs={[{ name: "Education", path: "/education" }, { name: a.title, path: `/education/${a.slug}` }]}>
         <div className="flex flex-wrap items-center gap-4 text-sm text-white/60">
           <span className="rounded-full bg-white/10 px-3 py-1 font-semibold text-white/85">{a.level}</span>

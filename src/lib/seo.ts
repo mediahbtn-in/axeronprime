@@ -35,7 +35,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: company.brand,
     url: SITE_URL,
-    logo: new URL("/brand/axeron-prime-mark.svg", SITE_URL).toString(),
+    logo: new URL("/brand/axeron-prime-mark.png", SITE_URL).toString(),
     email: company.supportEmail,
     slogan: company.tagline,
   };
