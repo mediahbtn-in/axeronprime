@@ -22,8 +22,10 @@ export const company = {
   registrationNumber: "[Company registration number]",
   registeredAddress: "[Registered office address]",
   jurisdiction: "[Jurisdiction of incorporation]",
+  // Confirmed support mailbox. Compliance/legal enquiries also go here until a separate
+  // compliance mailbox exists.
   supportEmail: "support@axeronprime.com",
-  complianceEmail: "compliance@axeronprime.com",
+  complianceEmail: "support@axeronprime.com",
   supportPhone: "[+00 0000 000 000]",
   supportHours: "24 hours a day, Monday to Friday (placeholder — confirm before launch)",
   foundedYear: null as number | null,

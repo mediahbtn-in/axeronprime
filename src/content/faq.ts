@@ -1,3 +1,4 @@
+import { company } from "./site";
 export type Faq = { q: string; a: string };
 
 export const homeFaqs: Faq[] = [
@@ -12,7 +13,7 @@ export const homeFaqs: Faq[] = [
   { q: "Which trading platforms are supported?", a: "We plan to support MetaTrader 4, MetaTrader 5, TradingView, cTrader and our browser-based Axeron WebTrader, across desktop, web and mobile. Availability is confirmed on each platform's page." },
   { q: "How do deposits and withdrawals work?", a: "Once your live account is verified you can fund it from the client portal by bank transfer, card or other supported methods. Withdrawals are returned to the original funding source where possible, in line with anti-money-laundering rules. Processing times are listed on the Trading Accounts page." },
   { q: "What are the risks of Forex trading?", a: "Leveraged Forex and CFD trading carries a high level of risk. Prices can move rapidly against you, losses can exceed your expectations, and in some circumstances you could lose more than your deposit. Please read our Risk Disclosure carefully before trading." },
-  { q: "How can I contact customer support?", a: "You can reach our support team through the Contact page, by email at support@axeronprime.com, or from the Support section of your client dashboard." },
+  { q: "How can I contact customer support?", a: `You can reach our support team through the Contact page, by email at ${company.supportEmail}, or from the Support section of your client dashboard.` },
 ];
 
 export const forexFaqs: Faq[] = [

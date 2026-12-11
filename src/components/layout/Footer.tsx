@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Mail } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { company, footerNav, regulatory, retailLossStatement, riskWarning, socials } from "@/content/site";
 import { CookieSettingsLink } from "./CookieConsent";
@@ -22,7 +22,10 @@ export function Footer() {
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/60">
               {company.tagline} Navigate global markets with precision technology and transparent trading conditions.
             </p>
-            <ul className="mt-6 flex gap-2" aria-label="Social media">
+            <a href={`mailto:${company.supportEmail}`} className="mt-5 inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-white/85 transition-colors hover:text-emerald">
+              <Mail className="h-4 w-4 text-emerald" aria-hidden /> {company.supportEmail}
+            </a>
+            <ul className="mt-4 flex gap-2" aria-label="Social media">
               {socials.map((s) => (
                 <li key={s.name}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`AXERON PRIME on ${s.name}`} className="grid h-10 w-10 place-items-center rounded-full bg-white/5 text-white/70 ring-1 ring-white/10 transition hover:bg-emerald hover:text-white hover:ring-emerald">
