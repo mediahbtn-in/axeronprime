@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { DeviceMockups } from "@/components/shared/DeviceMockups";
@@ -32,7 +33,7 @@ export default function PlatformsPage() {
       >
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="#compare" size="lg">Compare platforms</ButtonLink>
-          <ButtonLink href="/register?type=demo" variant="outline-light" size="lg">Try on demo</ButtonLink>
+          <ButtonLink href={portal.signupUrl} variant="outline-light" size="lg">Try on demo</ButtonLink>
         </div>
       </PageHero>
 

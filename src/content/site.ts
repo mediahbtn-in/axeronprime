@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 /**
  * AXERON PRIME — central site configuration.
  *
@@ -150,12 +151,12 @@ export const mainNav: NavGroup[] = [
         links: [
           { label: "Standard account", href: "/accounts#standard", description: "Spread-only pricing" },
           { label: "Pro (Raw) account", href: "/accounts#pro", description: "Raw spreads + commission" },
-          { label: "Demo account", href: "/register?type=demo", description: "Practise with virtual funds" },
+          { label: "Demo account", href: portal.signupUrl, description: "Practise with virtual funds" },
           { label: "Compare accounts", href: "/accounts#compare", description: "Side-by-side specifications" },
         ],
       },
     ],
-    feature: { title: "Open an account", text: "Start with a free demo, or apply for a live account.", href: "/register", cta: "Get started" },
+    feature: { title: "Open an account", text: "Start with a free demo, or apply for a live account.", href: portal.signupUrl, cta: "Get started" },
   },
   {
     label: "Tools",

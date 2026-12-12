@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight } from "lucide-react";
@@ -73,8 +74,8 @@ export default async function InstrumentPage({ params }: { params: Promise<{ slu
             </div>
             <MarketSourceBadge snapshot={snap} tone="dark" className="mt-4" />
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <ButtonLink href={`/register?type=demo&instrument=${inst.slug}`} variant="outline-light">Practise on demo</ButtonLink>
-              <ButtonLink href={`/register?type=live&instrument=${inst.slug}`}>Trade {inst.symbol}</ButtonLink>
+              <ButtonLink href={portal.signupUrl} variant="outline-light">Practise on demo</ButtonLink>
+              <ButtonLink href={portal.signupUrl}>Trade {inst.symbol}</ButtonLink>
             </div>
           </div>
         }

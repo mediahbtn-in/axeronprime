@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import { ForexPairTable } from "@/components/markets/ForexPairTable";
@@ -38,8 +39,8 @@ export default async function ForexPage() {
         crumbs={[{ name: "Forex", path: "/forex" }]}
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/register" size="lg">Open an Account</ButtonLink>
-          <ButtonLink href="/register?type=demo" variant="outline-light" size="lg">Try a Free Demo</ButtonLink>
+          <ButtonLink href={portal.signupUrl} size="lg">Open an Account</ButtonLink>
+          <ButtonLink href={portal.signupUrl} variant="outline-light" size="lg">Try a Free Demo</ButtonLink>
         </div>
       </PageHero>
 

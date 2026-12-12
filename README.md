@@ -31,6 +31,22 @@ The site runs with **no external services configured**. In that case:
 
 For Supabase, add `<site>/auth/callback` to the allowed redirect URLs.
 
+## Client portal (CRM)
+
+Client login, registration, verification, funding and account management are handled by the
+AXERON PRIME client portal at `portal.axeronprime.com`, run by the CRM provider.
+
+- Every "Login", "Open an Account", "Open Live/Demo Account" and "Trade" button links directly to
+  the portal (`src/content/portal.ts`).
+- The website's own `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`
+  and `/dashboard/*` pages redirect to the portal (`next.config.ts`), so old links and bookmarks
+  keep working.
+- To change the URLs, set `NEXT_PUBLIC_PORTAL_LOGIN_URL` and `NEXT_PUBLIC_PORTAL_SIGNUP_URL` in
+  Vercel and redeploy.
+- The built-in preview login and dashboard code is still in the repository but no longer reachable.
+  It can be re-enabled by removing those redirects and links.
+- Never link the portal's admin back-office from the public website.
+
 ## Pages
 
 | Area | Routes |

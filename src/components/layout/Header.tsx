@@ -1,5 +1,6 @@
 "use client";
 
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -110,10 +111,10 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/login" className={cn(buttonClass("ghost", "sm"), "text-white hover:bg-white/10")}>
+          <Link href={portal.loginUrl} className={cn(buttonClass("ghost", "sm"), "text-white hover:bg-white/10")}>
             Login
           </Link>
-          <Link href="/register" className={buttonClass("primary", "sm")}>
+          <Link href={portal.signupUrl} className={buttonClass("primary", "sm")}>
             Open an Account
           </Link>
         </div>
@@ -161,10 +162,10 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-6 grid gap-3 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-              <Link href="/register" className={buttonClass("primary", "lg")} onClick={() => setMobileOpen(false)}>
+              <Link href={portal.signupUrl} className={buttonClass("primary", "lg")} onClick={() => setMobileOpen(false)}>
                 Open an Account
               </Link>
-              <Link href="/login" className={buttonClass("outline-light", "lg")} onClick={() => setMobileOpen(false)}>
+              <Link href={portal.loginUrl} className={buttonClass("outline-light", "lg")} onClick={() => setMobileOpen(false)}>
                 Login
               </Link>
             </div>

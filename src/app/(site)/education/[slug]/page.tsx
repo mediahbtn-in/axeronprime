@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
@@ -77,7 +78,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="hero-bg mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl p-8 text-white md:flex-row md:items-center">
             <div><p className="font-display text-xl font-bold">Put it into practice — risk free.</p><p className="mt-1 text-white/65">Open a demo account with virtual funds.</p></div>
-            <ButtonLink href="/register?type=demo">Open Demo Account</ButtonLink>
+            <ButtonLink href={portal.signupUrl}>Open Demo Account</ButtonLink>
           </div>
         </div>
         {related.length > 0 && (

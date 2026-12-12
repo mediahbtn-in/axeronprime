@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 /**
  * Education centre content (CMS-managed). Educational material only — not investment advice.
  * Publication dates are the content's editorial dates and should be maintained in the CMS.
@@ -243,7 +244,7 @@ export const pathway = [
   { step: 3, title: "Understand Pips and Spreads", text: "Measuring moves and trading costs.", href: "/education/pips-spreads-and-lot-sizes" },
   { step: 4, title: "Learn Technical Analysis", text: "Trends, levels and chart reading.", href: "/education/introduction-to-technical-analysis" },
   { step: 5, title: "Understand Risk Management", text: "Leverage, margin and position sizing.", href: "/education/risk-management-essentials" },
-  { step: 6, title: "Practise with a Demo Account", text: "Apply what you learn with virtual funds.", href: "/register?type=demo" },
+  { step: 6, title: "Practise with a Demo Account", text: "Apply what you learn with virtual funds.", href: portal.signupUrl },
 ];
 
 export const videoLessons = [

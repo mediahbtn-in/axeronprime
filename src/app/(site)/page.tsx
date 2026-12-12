@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, BadgeCheck, Cpu, Eye, FileText, Headphones, Lock, MonitorSmartphone, Scale, ShieldCheck, Zap } from "lucide-react";
@@ -76,7 +77,7 @@ export default async function HomePage() {
               Experience a smarter way to trade global financial markets with advanced technology, competitive trading conditions, and tools designed to help you make informed trading decisions.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/register" size="lg">
+              <ButtonLink href={portal.signupUrl} size="lg">
                 Start Trading <ArrowRight className="h-4 w-4" />
               </ButtonLink>
               <ButtonLink href="/markets" variant="outline-light" size="lg">
@@ -301,8 +302,8 @@ export default async function HomePage() {
                 <h2 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">Your Trading Journey Starts Here.</h2>
                 <p className="mt-5 max-w-lg text-lg text-white/70">Discover global financial markets and explore trading tools built to support your trading journey.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <ButtonLink href="/register?type=live" size="lg">Open Live Account</ButtonLink>
-                  <ButtonLink href="/register?type=demo" variant="outline-light" size="lg">Try Free Demo</ButtonLink>
+                  <ButtonLink href={portal.signupUrl} size="lg">Open Live Account</ButtonLink>
+                  <ButtonLink href={portal.signupUrl} variant="outline-light" size="lg">Try Free Demo</ButtonLink>
                 </div>
                 <p className="mt-6 text-xs text-white/45">Live accounts are subject to eligibility, identity verification and approval.</p>
               </Reveal>

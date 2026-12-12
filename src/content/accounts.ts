@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 /**
  * Account types — CMS-managed. All specifications below are ILLUSTRATIVE and must be replaced
  * with the company's approved product schedule before launch. `specsApproved` controls the
@@ -38,7 +39,7 @@ export const accountTypes: AccountType[] = [
       "Access to supported trading platforms",
       "Suitable for traders seeking straightforward pricing",
     ],
-    cta: { label: "Open Standard Account", href: "/register?type=live&account=standard" },
+    cta: { label: "Open Standard Account", href: portal.signupUrl },
     specs: {
       "Minimum deposit": "USD 200",
       Spreads: "From 1.0 pips",
@@ -83,7 +84,7 @@ export const accountTypes: AccountType[] = [
       "Explore trading platforms",
       "Test trading strategies",
     ],
-    cta: { label: "Open Demo Account", href: "/register?type=demo" },
+    cta: { label: "Open Demo Account", href: portal.signupUrl },
     specs: {
       "Minimum deposit": "None — virtual funds",
       Spreads: "Mirrors selected account type",

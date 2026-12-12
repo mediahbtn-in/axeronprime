@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AccountCards, AccountComparison } from "@/components/shared/AccountCards";
@@ -29,8 +30,8 @@ export default function AccountsPage() {
     <>
       <PageHero eyebrow="Trading accounts" title="Choose an Account That Fits Your Trading Style." intro="Transparent pricing, clearly explained. Compare Standard, Raw/Pro and Demo accounts — then open the one that suits you." crumbs={[{ name: "Accounts", path: "/accounts" }]}>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/register?type=live" size="lg">Open Live Account</ButtonLink>
-          <ButtonLink href="/register?type=demo" variant="outline-light" size="lg">Try Free Demo</ButtonLink>
+          <ButtonLink href={portal.signupUrl} size="lg">Open Live Account</ButtonLink>
+          <ButtonLink href={portal.signupUrl} variant="outline-light" size="lg">Try Free Demo</ButtonLink>
         </div>
       </PageHero>
 
@@ -105,7 +106,7 @@ export default function AccountsPage() {
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <ButtonLink href="/register?type=live" size="lg">Start your application <ArrowRight className="h-4 w-4" /></ButtonLink>
+          <ButtonLink href={portal.signupUrl} size="lg">Start your application <ArrowRight className="h-4 w-4" /></ButtonLink>
           <Link href="/legal/regulatory#eligibility" className="text-sm font-semibold text-emerald-700 underline">Client eligibility</Link>
         </div>
       </Section>

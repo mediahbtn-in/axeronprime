@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     u("/", 1, "daily"),
     ...["/forex", "/markets", "/platforms", "/accounts", "/tools", "/education"].map((p) => u(p, 0.9)),
-    ...["/about", "/contact", "/register", "/legal"].map((p) => u(p, 0.6, "monthly")),
+    ...["/about", "/contact", "/legal"].map((p) => u(p, 0.6, "monthly")),
     ...instruments.map((i) => u(`/markets/${i.slug}`, 0.7, "daily")),
     ...platforms.map((p) => u(`/platforms/${p.slug}`, 0.7)),
     ...tools.map((t) => u(`/tools/${t.slug}`, 0.7)),

@@ -1,5 +1,6 @@
 "use client";
 
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -171,7 +172,7 @@ export function MarketTable({ initial, variant = "overview", slugs, defaultCateg
                         <Link href={`/markets/${inst.slug}`} className="hidden rounded-lg px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-line transition hover:ring-navy/40 sm:inline-block">
                           Details
                         </Link>
-                        <Link href={`/register?type=demo&instrument=${inst.slug}`} className="rounded-lg bg-emerald px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-600">
+                        <Link href={portal.signupUrl} className="rounded-lg bg-emerald px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-600">
                           Trade
                         </Link>
                       </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
@@ -68,7 +69,7 @@ export function ForexPairTable({ initial }: { initial: MarketSnapshot }) {
                     <td className="num hidden text-right text-muted sm:table-cell">{i.typicalSpread} pips</td>
                     <td className={cn("num text-right font-semibold", up ? "text-emerald-700" : "text-loss")}>{formatPct(qt?.changePct)}</td>
                     <td className="num hidden text-right text-muted md:table-cell">{(i.pipSize * i.contractSize).toLocaleString("en-US")} {i.quote}</td>
-                    <td className="hidden text-right sm:table-cell"><Link href={`/register?type=demo&instrument=${i.slug}`} className="rounded-lg bg-emerald px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-600">Trade</Link></td>
+                    <td className="hidden text-right sm:table-cell"><Link href={portal.signupUrl} className="rounded-lg bg-emerald px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-600">Trade</Link></td>
                   </tr>
                 );
               })}

@@ -1,3 +1,4 @@
+import { portal } from "@/content/portal";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Minus } from "lucide-react";
@@ -26,8 +27,8 @@ export default async function PlatformPage({ params }: { params: Promise<{ slug:
     <>
       <PageHero eyebrow={`Platform · ${p.vendor}`} title={p.name} intro={p.description} crumbs={[{ name: "Platforms", path: "/platforms" }, { name: p.name, path: `/platforms/${p.slug}` }]} aside={<DeviceMockups />}>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href={`/register?type=demo&platform=${p.slug}`} size="lg">Try {p.short} on demo</ButtonLink>
-          <ButtonLink href={`/register?type=live&platform=${p.slug}`} variant="outline-light" size="lg">Open live account</ButtonLink>
+          <ButtonLink href={portal.signupUrl} size="lg">Try {p.short} on demo</ButtonLink>
+          <ButtonLink href={portal.signupUrl} variant="outline-light" size="lg">Open live account</ButtonLink>
         </div>
       </PageHero>
       <Section>
